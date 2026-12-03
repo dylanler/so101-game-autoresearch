@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SO-101 Precision Arena — Interactive MuJoCo Replay Verifier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="viewer-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <strong>SO-101 Precision Arena</strong>
+        <span class="sub">Game AutoResearch Replay Verifier</span>
+      </div>
+      <div class="telemetry-pills">
+        <span id="pill-task" class="pill">Task: —</span>
+        <span id="pill-model" class="pill accent">Model: —</span>
+        <span id="pill-status" class="pill">Status: —</span>
+      </div>
+    </header>
+
+    <main class="stage-grid">
+      <section class="canvas-card">
+        <canvas id="viewport" width="640" height="480"></canvas>
+        <div class="controls-bar">
+          <select id="replay-select" title="Select recorded rollout"></select>
+          <label class="upload-btn">
+            Load JSON
+            <input id="replay-upload" type="file" accept=".json" />
+          </label>
+          <button id="btn-play" class="primary">Play</button>
+          <button id="btn-step">Step +1</button>
+          <select id="speed-select" title="Playback speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+          <input id="scrubber" type="range" min="0" max="1" value="0" />
+          <span id="tick-label" class="mono">t=0/0</span>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <h3>Frame Telemetry</h3>
+        <div class="kv-grid">
+          <div class="kv"><span>Seed</span><strong id="val-seed" class="mono">—</strong></div>
+          <div class="kv"><span>Progress</span><strong id="val-prog" class="mono">—</strong></div>
+          <div class="kv"><span>Step Reward</span><strong id="val-rew" class="mono">—</strong></div>
+          <div class="kv"><span>Cum. Reward</span><strong id="val-crew" class="mono">—</strong></div>
+          <div class="kv"><span>Gripper</span><strong id="val-grp" class="mono">—</strong></div>
+          <div class="kv"><span>EE Z Height</span><strong id="val-eez" class="mono">—</strong></div>
+          <div class="kv"><span>Red Cube Z</span><strong id="val-rz" class="mono">—</strong></div>
+          <div class="kv"><span>Blue Cube Z</span><strong id="val-bz" class="mono">—</strong></div>
+        </div>
+        <h3>Cumulative Reward &amp; Progress</h3>
+        <canvas id="sparkline" width="300" height="140"></canvas>
+        <div class="legend-note">
+          Authentic top-down MuJoCo tabletop plate overlaid at 1:1 metric scale with live SO-101 link kinematics, jaw opening, cube heights (elevation shadows), and 2.4&nbsp;cm precision tolerance rings.
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="assets.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

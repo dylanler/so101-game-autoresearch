@@ -1,0 +1,21 @@
+{
+  "project": "so101-precision-arena",
+  "mode": "byog",
+  "loop_mode": "campaign",
+  "goal_type": "budget",
+  "limits": {
+    "max_usd": 8.0,
+    "max_wall_hours": 2.0
+  },
+  "target": null,
+  "held": {},
+  "entries": [
+    {
+      "run_id": "exp2_rounds_0_to_6",
+      "gpu": "A100-80GB",
+      "usd": 4.289,
+      "wall_hours": 1.494,
+      "status": "completed"
+    }
+  ]
+}

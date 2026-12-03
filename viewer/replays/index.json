@@ -1,0 +1,74 @@
+[
+  {
+    "file": "replays/tower_stack_hard_r0_random.json",
+    "task": "tower_stack_hard",
+    "model": "Random Policy",
+    "round": "r0_random"
+  },
+  {
+    "file": "replays/tower_stack_hard_r0_teacher.json",
+    "task": "tower_stack_hard",
+    "model": "Scripted Teacher",
+    "round": "r0_teacher"
+  },
+  {
+    "file": "replays/tower_stack_hard_r2_ppo_shaped.json",
+    "task": "tower_stack_hard",
+    "model": "Scratch PPO (Shaped)",
+    "round": "r2_ppo_shaped"
+  },
+  {
+    "file": "replays/tower_stack_hard_r3_bc_teacher.json",
+    "task": "tower_stack_hard",
+    "model": "Pure BC (Teacher)",
+    "round": "r3_bc_teacher"
+  },
+  {
+    "file": "replays/tower_stack_hard_r5_champion.json",
+    "task": "tower_stack_hard",
+    "model": "BC+PPO Hillclimbed Champion",
+    "round": "r5_bc_ppo_champion"
+  },
+  {
+    "file": "replays/three_pad_blitz_r0_random.json",
+    "task": "three_pad_blitz",
+    "model": "Random Policy",
+    "round": "r0_random"
+  },
+  {
+    "file": "replays/three_pad_blitz_r0_teacher.json",
+    "task": "three_pad_blitz",
+    "model": "Scripted Teacher",
+    "round": "r0_teacher"
+  },
+  {
+    "file": "replays/three_pad_blitz_r2_ppo_shaped.json",
+    "task": "three_pad_blitz",
+    "model": "Scratch PPO (Shaped)",
+    "round": "r2_ppo_shaped"
+  },
+  {
+    "file": "replays/three_pad_blitz_r3_bc_teacher.json",
+    "task": "three_pad_blitz",
+    "model": "Pure BC (Teacher)",
+    "round": "r3_bc_teacher"
+  },
+  {
+    "file": "replays/three_pad_blitz_r5_champion.json",
+    "task": "three_pad_blitz",
+    "model": "BC+PPO Hillclimbed Champion",
+    "round": "r5_bc_ppo_champion"
+  },
+  {
+    "file": "replays/tower_stack_hard_r6_champion.json",
+    "task": "tower_stack_hard",
+    "model": "R6 Champion (4-Frame Hist + DAgger)",
+    "round": "r6a_hist_dagger"
+  },
+  {
+    "file": "replays/three_pad_blitz_r6_champion.json",
+    "task": "three_pad_blitz",
+    "model": "R6 Champion (4-Frame Hist + DAgger)",
+    "round": "r6a_hist_dagger"
+  }
+]

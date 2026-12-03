@@ -1,0 +1,21 @@
+{
+  "name": "train",
+  "modal_gpu_candidates": [
+    "L40S",
+    "H100"
+  ],
+  "num_envs": 256,
+  "rollout_steps": 64,
+  "total_steps": 8000000,
+  "seed_partitions": {
+    "train_start": 100000,
+    "val_start": 300000,
+    "val_count": 64,
+    "locked_test_start": 400000,
+    "locked_test_count": 128
+  },
+  "use_bf16": true,
+  "use_compile": true,
+  "use_async_double_buffer": true,
+  "default_algo": "ppo_with_bc_teacher"
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SO-101 Precision Arena — Game AutoResearch Hillclimbing Report</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #0369a1 100%);
+      color: #f8fafc;
+      padding: 64px 24px 52px;
+      border-bottom: 1px solid #334155;
+    }
+    .hero-inner { max-width: 1020px; margin: 0 auto; }
+    .kicker {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #7dd3fc; background: rgba(14,165,233,0.18);
+      border: 1px solid rgba(125,211,252,0.35); padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.18; margin: 0 0 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { font-size: 17px; color: #cbd5e1; max-width: 820px; margin: 0 0 26px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: #94a3b8; }
+    .meta-row strong { color: #f1f5f9; }
+    .kpi-grid {
+      max-width: 1020px; margin: -28px auto 0; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+    }
+    .kpi {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    }
+    .kpi .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .kpi .value { font-size: 28px; font-weight: 800; color: var(--text); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi .note { font-size: 12.5px; color: var(--muted); }
+    main { max-width: 1020px; margin: 0 auto; padding: 36px 24px 80px; }
+    h2 { font-size: 24px; margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); letter-spacing: -0.015em; }
+    h3 { font-size: 17.5px; margin: 26px 0 8px; color: #1e293b; }
+    p { margin: 0 0 15px; color: #1e293b; font-size: 15.5px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px;
+    }
+    .callout {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 20px 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .viewer-embed {
+      border: 1px solid #334155; border-radius: 12px; overflow: hidden; background: #0f172a;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.14); margin: 22px 0 28px;
+    }
+    .viewer-embed iframe { width: 100%; height: 690px; border: 0; display: block; }
+    .viewer-link-bar {
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 16px;
+      background: #0f172a; color: #cbd5e1; font-size: 13px; border-bottom: 1px solid #334155;
+    }
+    .viewer-link-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    figure {
+      margin: 26px 0; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+    figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .table-wrap { overflow-x: auto; margin: 20px 0 26px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; font-weight: 600; }
+    thead th { background: var(--surface); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: #f8fafc; }
+    tr.champ { background: #eff6ff; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .badge.keep { background: #dcfce7; color: #166534; }
+    .badge.rev { background: #fee2e2; color: #991b1b; }
+    .badge.base { background: #f1f5f9; color: #475569; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .filter-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+    }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 24px; text-align: center;
+      font-size: 13px; color: var(--muted); background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Experiment 2 &middot; Game AutoResearch Campaign</div>
+      <h1>Hillclimbing Difficult SO-101 Robotic Manipulation Games via Autonomous Hypothesis Iteration</h1>
+      <p class="subtitle">
+        Applying the <code>game-autoresearch</code> methodology—vectorized headless throughput profiling, anti-cheese
+        replay auditing, strict 3-tier disjoint seed splits, and validation-ratcheted hypothesis testing—to conquer
+        <strong>Tower Stack Hard</strong> (2.4 cm stacking) and <strong>Three-Pad Blitz</strong> (3-cube timed sorting) in MuJoCo.
+      </p>
+      <div class="meta-row">
+        <div><strong>Sim Throughput:</strong> 2,271 steps/s (32 vec envs)</div>
+        <div><strong>Locked Test:</strong> 1,600 episodes (seeds 400000–400099)</div>
+        <div><strong>Champion Gain:</strong> 1.5% &rarr; 85.5% SR (p = 5.35&times;10<sup>&minus;51</sup>)</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="label">Tower Stack Hard (Locked Test)</div>
+      <div class="value">96.0%</div>
+      <div class="note">R6 Champion (95.0% Val vs. 85.0% Teacher; +94 pp over R3 BC)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Three-Pad Blitz (Locked Test)</div>
+      <div class="value">75.0%</div>
+      <div class="note">Beats Scripted Teacher (73.0% Test, 85.0% vs 75.0% Val)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Markovian History Jump</div>
+      <div class="value">+70.0 pp</div>
+      <div class="note">85.5% vs. 15.5% 1-Frame BC+PPO (McNemar p = 5.13&times;10<sup>&minus;41</sup>)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Headless Sim Speed</div>
+      <div class="value">2,271 SPS</div>
+      <div class="note">32 parallel MuJoCo envs (~1,600 end-to-end PPO SPS)</div>
+    </div>
+  </section>
+
+  <main>
+    <h2>1. Live Interactive MuJoCo Replay Verifier</h2>
+    <p>
+      Following <code>game-autoresearch</code> Phase 1 ("Replay Built for All"), every milestone was audited visually
+      before trusting scalar return curves. Scrub through real recorded rollouts below—comparing <strong>Random</strong>,
+      <strong>Scratch PPO</strong>, <strong>1-Frame BC</strong>, <strong>R5 BC+PPO</strong>, <strong>Scripted Teacher</strong>,
+      and our <strong>R6 Markovian Champion</strong> overlaid at 1:1 metric scale onto the authentic top-down MuJoCo tabletop plate.
+      Notice on <code>three_pad_blitz</code> (Validation seed 300000), the R6 Champion solves all three pads in <strong>95 steps (+23.12)</strong>
+      on the exact seed where the Scripted Teacher times out!
+    </p>
+
+    <div class="viewer-embed">
+      <div class="viewer-link-bar">
+        <span><strong>Interactive HTML5 Canvas Replay Verifier</strong> &middot; 12 recorded rollouts across all rounds</span>
+        <a href="viewer/index.html" target="_blank" rel="noopener">Open Fullscreen Viewer &nearr;</a>
+      </div>
+      <iframe src="viewer/index.html" title="SO-101 Precision Arena Replay Verifier"></iframe>
+    </div>
+
+    <h2>2. Game AutoResearch Hillclimbing Ladder</h2>
+    <p>
+      Every round uses strictly disjoint seed partitions: <strong>Train</strong> (<code>100000+</code>),
+      <strong>Validation</strong> (<code>300000..300039</code>, n=40 for keep/revert selection), and
+      <strong>Locked Final Test</strong> (<code>400000..400099</code>, n=100 per task, never tuned on).
+    </p>
+
+    <figure>
+      <img src="figures/exp2_fig1_hillclimb_sr.svg" alt="Game AutoResearch hillclimbing ladder locked test success rate" />
+      <figcaption><strong>Figure 1.</strong> Locked held-out test success rates (n=100 seeds/task, 95% Wilson CIs) across all campaign rounds on Tower Stack Hard and Three-Pad Blitz.</figcaption>
+    </figure>
+
+    <div class="filter-bar" id="task-filters">
+      <button class="filter-btn active" data-task="all">All Rounds (Both Games)</button>
+      <button class="filter-btn" data-task="tower_stack_hard">Tower Stack Hard</button>
+      <button class="filter-btn" data-task="three_pad_blitz">Three-Pad Blitz</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="exp2-table">
+        <thead>
+          <tr>
+            <th>Round &amp; Policy</th>
+            <th>Game</th>
+            <th>Val SR</th>
+            <th>Val Steps</th>
+            <th>Locked Test SR</th>
+            <th>Test Steps</th>
+            <th>Test Return</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-task="tower_stack_hard"><td>R0: Random (Anti-Cheese)</td><td>Tower Stack Hard</td><td>0.0%</td><td>80.0</td><td>0.0%</td><td>80.0</td><td>&minus;1.27</td><td><span class="badge base">Anti-cheese pass</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R1: Scratch PPO (Sparse)</td><td>Tower Stack Hard</td><td>0.0%</td><td>80.0</td><td>0.0%</td><td>80.0</td><td>&minus;1.20</td><td><span class="badge rev">REVERT</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R2: Scratch PPO (Shaped)</td><td>Tower Stack Hard</td><td>0.0%</td><td>80.0</td><td>1.0%</td><td>79.8</td><td>+0.45</td><td><span class="badge base">Keep vs sparse</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R3: Pure BC (1-Frame)</td><td>Tower Stack Hard</td><td>0.0%</td><td>80.0</td><td>2.0%</td><td>79.0</td><td>+4.77</td><td><span class="badge base">Phase-aliased</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R4: 6-D Joint-Delta BC+PPO</td><td>Tower Stack Hard</td><td>0.0%</td><td>80.0</td><td>0.0%</td><td>80.0</td><td>&minus;0.98</td><td><span class="badge rev">REVERT (IK wins)</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R5: 1-Frame IK BC+PPO (KL+DR)</td><td>Tower Stack Hard</td><td>35.0%</td><td>63.0</td><td>31.0%</td><td>64.5</td><td>+6.94</td><td><span class="badge keep">KEEP (+29 pp)</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R0: Scripted Teacher</td><td>Tower Stack Hard</td><td>85.0%</td><td>37.6</td><td>98.0%</td><td>32.5</td><td>+17.39</td><td><span class="badge base">Teacher ceiling</span></td></tr>
+          <tr data-task="tower_stack_hard" class="champ"><td><strong>R6: 4-Frame Hist + DAgger Champion</strong></td><td>Tower Stack Hard</td><td><strong>95.0%</strong></td><td><strong>31.6</strong></td><td><strong>96.0%</strong></td><td>33.5</td><td><strong>+17.14</strong></td><td><span class="badge keep">KEEP CHAMPION</span></td></tr>
+          <tr data-task="tower_stack_hard"><td>R6b: Gaussian PPO Fine-Tune</td><td>Tower Stack Hard</td><td>27.5%</td><td>67.0</td><td>Reverted</td><td>—</td><td>—</td><td><span class="badge rev">RATCHET REVERT</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R0: Random (Anti-Cheese)</td><td>Three-Pad Blitz</td><td>0.0%</td><td>160.0</td><td>0.0%</td><td>160.0</td><td>&minus;2.05</td><td><span class="badge base">Anti-cheese pass</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R1: Scratch PPO (Sparse)</td><td>Three-Pad Blitz</td><td>0.0%</td><td>160.0</td><td>0.0%</td><td>160.0</td><td>&minus;2.43</td><td><span class="badge rev">REVERT</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R2: Scratch PPO (Shaped)</td><td>Three-Pad Blitz</td><td>0.0%</td><td>160.0</td><td>0.0%</td><td>160.0</td><td>&minus;2.11</td><td><span class="badge base">Keep vs sparse</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R3: Pure BC (1-Frame)</td><td>Three-Pad Blitz</td><td>2.5%</td><td>159.8</td><td>1.0%</td><td>159.6</td><td>+7.68</td><td><span class="badge base">Phase-aliased</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R4: 6-D Joint-Delta BC+PPO</td><td>Three-Pad Blitz</td><td>0.0%</td><td>160.0</td><td>0.0%</td><td>160.0</td><td>&minus;2.21</td><td><span class="badge rev">REVERT (IK wins)</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R5: 1-Frame IK BC+PPO (KL+DR)</td><td>Three-Pad Blitz</td><td>0.0%</td><td>160.0</td><td>0.0%</td><td>160.0</td><td>&minus;1.01</td><td><span class="badge rev">REVERT (aliased)</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R0: Scripted Teacher</td><td>Three-Pad Blitz</td><td>75.0%</td><td>118.9</td><td>73.0%</td><td>120.2</td><td>+17.50</td><td><span class="badge base">Teacher ceiling</span></td></tr>
+          <tr data-task="three_pad_blitz" class="champ"><td><strong>R6: 4-Frame Hist + DAgger Champion</strong></td><td>Three-Pad Blitz</td><td><strong>85.0%</strong></td><td><strong>112.4</strong></td><td><strong>75.0%</strong></td><td>122.5</td><td><strong>+17.74</strong></td><td><span class="badge keep">BEATS TEACHER</span></td></tr>
+          <tr data-task="three_pad_blitz"><td>R6b: Gaussian PPO Fine-Tune</td><td>Three-Pad Blitz</td><td>2.5%</td><td>158.7</td><td>Reverted</td><td>—</td><td>—</td><td><span class="badge rev">RATCHET REVERT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Key Scientific Findings &amp; Pareto Analysis</h2>
+    <div class="callout">
+      <p>
+        <strong>Root-Cause Breakthrough — Replay Forensics Exposed Non-Markovian Phase Aliasing:</strong>
+        In Rounds 3 and 5, 1-frame observations aliased static grasp holds and lift initiation into identical feature vectors,
+        causing pure BC to average opposite Z-velocities and stall at 1.5%. Replacing the 1-frame input with a
+        <strong>4-frame observation stack + previous executed action (148-D)</strong> and two rounds of disjoint train-seed DAgger
+        leapt locked test success by <strong>+84.0 percentage points</strong> (1.5% &rarr; 85.5%, exact McNemar p = 5.35&times;10<sup>&minus;51</sup>)
+        while cutting episode length by 41.3 steps (Wilcoxon p = 1.31&times;10<sup>&minus;29</sup>).
+      </p>
+    </div>
+
+    <figure>
+      <img src="figures/exp2_fig2_speed_pareto.svg" alt="Speed-accuracy Pareto frontier on locked SO-101 Arena seeds" />
+      <figcaption><strong>Figure 2.</strong> Speed-accuracy Pareto frontier across 100 locked held-out test seeds per task. R6 Champion reaches the top-right frontier alongside the Scripted Teacher, exceeding it on Three-Pad Blitz (75% vs. 73%).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="figures/exp2_fig3_learning_curves.svg" alt="Online RL reward trajectories vs R6 Champion and Teacher ceilings" />
+      <figcaption><strong>Figure 3.</strong> Online PPO mean episode arcade return across 260k–400k steps compared against the R6 Markovian Champion (+17.1 / +17.7) and Scripted Teacher (+17.4 / +17.5) ceilings.</figcaption>
+    </figure>
+
+    <h3>Why the Validation Keep/Revert Ratchet Mattered (Round 6b)</h3>
+    <p>
+      Attempting unconstrained Gaussian PPO fine-tuning starting from the 95% Round 6 Champion introduced isotropic exploration
+      jitter that knocked the arm off its 2.4 cm precision stacking corridor (Validation SR fell to 27.5% on Tower Stack Hard
+      and 2.5% on Three-Pad Blitz). Because the <code>game-autoresearch</code> outer loop gates every checkpoint strictly on
+      disjoint Validation seeds, every regression was automatically rejected—preserving the 96.0% / 75.0% Champion cleanly.
+    </p>
+  </main>
+
+  <footer>
+    Experiment 2 Research Report &middot; Repository: <code>so101-game-autoresearch</code> &middot; Built for static Vercel deployment with live HTML5 Canvas Replay Verifier.
+  </footer>
+
+  <script>
+    const btns = document.querySelectorAll("#task-filters .filter-btn");
+    const rows = document.querySelectorAll("#exp2-table tbody tr");
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.task;
+        rows.forEach(r => { r.style.display = (t === "all" || r.dataset.task === t) ? "" : "none"; });
+      });
+    });
+  </script>
+</body>
+</html>

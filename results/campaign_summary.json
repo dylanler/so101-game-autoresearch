@@ -1,0 +1,941 @@
+{
+  "pure_sim_benchmark": {
+    "pure_sim_sps": 2271.5089206275484,
+    "num_envs": 32,
+    "elapsed_sec": 1.690506238002854
+  },
+  "perf_records": [
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "total_steps": 258048,
+      "elapsed_sec": 159.10342771400246,
+      "train_sps": 1621.8883760559584,
+      "sim_wait_sec": 110.91271472802327,
+      "gpu_upd_sec": 34.02638563698929
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "total_steps": 258048,
+      "elapsed_sec": 161.79520680900168,
+      "train_sps": 1594.905096939146,
+      "sim_wait_sec": 115.14818677592848,
+      "gpu_upd_sec": 33.072039107999444
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "total_steps": 399360,
+      "elapsed_sec": 277.71030703699944,
+      "train_sps": 1438.0452935324188,
+      "sim_wait_sec": 198.62234336209076,
+      "gpu_upd_sec": 57.99199305502043
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "total_steps": 258048,
+      "elapsed_sec": 156.43884594299743,
+      "train_sps": 1649.5135747423406,
+      "sim_wait_sec": 109.79373971583118,
+      "gpu_upd_sec": 33.1273069790077
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "total_steps": 258048,
+      "elapsed_sec": 159.94978842400087,
+      "train_sps": 1613.306291571682,
+      "sim_wait_sec": 112.99723688685845,
+      "gpu_upd_sec": 33.35897097697307
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "total_steps": 399360,
+      "elapsed_sec": 274.27225494100276,
+      "train_sps": 1456.0714501942757,
+      "sim_wait_sec": 194.8611613258945,
+      "gpu_upd_sec": 58.22643895398505
+    }
+  ],
+  "summary": [
+    {
+      "run_id": "r0_random",
+      "task": "tower_stack_hard",
+      "hypothesis": "Anti-cheese sanity check",
+      "val_sr": 0.0,
+      "val_steps": 80.0,
+      "val_reward": -1.2959681581380085,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 80.0,
+      "locked_test_reward": -1.2664776437395138,
+      "locked_test_progress": 0.3136839917341243,
+      "train_sps": 0.0,
+      "cost_usd": 0.0,
+      "decision": "baseline_random"
+    },
+    {
+      "run_id": "r0_teacher",
+      "task": "tower_stack_hard",
+      "hypothesis": "Deterministic scripted teacher baseline",
+      "val_sr": 0.85,
+      "val_steps": 37.6,
+      "val_reward": 15.422713470286805,
+      "locked_test_sr": 0.98,
+      "locked_test_steps": 32.49,
+      "locked_test_reward": 17.387010330274578,
+      "locked_test_progress": 0.9943401600095538,
+      "train_sps": 0.0,
+      "cost_usd": 0.0,
+      "decision": "baseline_teacher"
+    },
+    {
+      "run_id": "r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "hypothesis": "H-E2.1 Scratch PPO + sparse reward",
+      "val_sr": 0.0,
+      "val_steps": 80.0,
+      "val_reward": -1.2174202946095924,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 80.0,
+      "locked_test_reward": -1.1963725085121286,
+      "locked_test_progress": 0.33075074483586164,
+      "train_sps": 1621.8883760559584,
+      "cost_usd": 0.12684078820532974,
+      "decision": "revert_sparse_collapse"
+    },
+    {
+      "run_id": "r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "hypothesis": "H-E2.2 Scratch PPO + potential/milestone shaping",
+      "val_sr": 0.0,
+      "val_steps": 80.0,
+      "val_reward": 0.17136067110439537,
+      "locked_test_sr": 0.01,
+      "locked_test_steps": 79.77,
+      "locked_test_reward": 0.44967815953702633,
+      "locked_test_progress": 0.4604879105996798,
+      "train_sps": 1594.905096939146,
+      "cost_usd": 0.12898673431717633,
+      "decision": "keep_over_sparse"
+    },
+    {
+      "run_id": "r3_bc_teacher",
+      "task": "tower_stack_hard",
+      "hypothesis": "H-E2.3 Pure Behavioral Cloning from teacher",
+      "val_sr": 0.0,
+      "val_steps": 80.0,
+      "val_reward": 4.3840512002250325,
+      "locked_test_sr": 0.02,
+      "locked_test_steps": 78.96,
+      "locked_test_reward": 4.771853703159518,
+      "locked_test_progress": 0.9470566957523289,
+      "train_sps": 795.6104989743557,
+      "cost_usd": 0.00991805106358947,
+      "decision": "keep_bc_bootstrap"
+    },
+    {
+      "run_id": "r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "hypothesis": "H-E2.4 Action-space ablation: 6-D joint-delta BC+PPO",
+      "val_sr": 0.0,
+      "val_steps": 80.0,
+      "val_reward": -1.0208285096987588,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 80.0,
+      "locked_test_reward": -0.9845805441241374,
+      "locked_test_progress": 0.39790095487889077,
+      "train_sps": 2678.4773811242685,
+      "cost_usd": 0.25725442698834006,
+      "decision": "ablation_joint_space"
+    },
+    {
+      "run_id": "r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "hypothesis": "H-E2.5 BC warm-start + KL-annealed PPO + DR speed hillclimb",
+      "val_sr": 0.35,
+      "val_steps": 62.95,
+      "val_reward": 7.817708474804779,
+      "locked_test_sr": 0.31,
+      "locked_test_steps": 64.53,
+      "locked_test_reward": 6.937715051206891,
+      "locked_test_progress": 0.6314887225992686,
+      "train_sps": 1438.0452935324188,
+      "cost_usd": 0.22139682811005232,
+      "decision": "KEEP_CHAMPION"
+    },
+    {
+      "run_id": "r0_random",
+      "task": "three_pad_blitz",
+      "hypothesis": "Anti-cheese sanity check",
+      "val_sr": 0.0,
+      "val_steps": 160.0,
+      "val_reward": -2.207607161314246,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 160.0,
+      "locked_test_reward": -2.0542718071504735,
+      "locked_test_progress": 0.4621922996921974,
+      "train_sps": 0.0,
+      "cost_usd": 0.0,
+      "decision": "baseline_random"
+    },
+    {
+      "run_id": "r0_teacher",
+      "task": "three_pad_blitz",
+      "hypothesis": "Deterministic scripted teacher baseline",
+      "val_sr": 0.75,
+      "val_steps": 118.9,
+      "val_reward": 17.533473733491412,
+      "locked_test_sr": 0.73,
+      "locked_test_steps": 120.16,
+      "locked_test_reward": 17.497344498617935,
+      "locked_test_progress": 0.9253254170971897,
+      "train_sps": 0.0,
+      "cost_usd": 0.0,
+      "decision": "baseline_teacher"
+    },
+    {
+      "run_id": "r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "hypothesis": "H-E2.1 Scratch PPO + sparse reward",
+      "val_sr": 0.0,
+      "val_steps": 160.0,
+      "val_reward": -2.472729481085639,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 160.0,
+      "locked_test_reward": -2.429627302516537,
+      "locked_test_progress": 0.49478645112766345,
+      "train_sps": 1649.5135747423406,
+      "cost_usd": 0.12471652440455629,
+      "decision": "revert_sparse_collapse"
+    },
+    {
+      "run_id": "r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "hypothesis": "H-E2.2 Scratch PPO + potential/milestone shaping",
+      "val_sr": 0.0,
+      "val_steps": 160.0,
+      "val_reward": -2.1546444164253633,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 160.0,
+      "locked_test_reward": -2.1137696864194595,
+      "locked_test_progress": 0.5130786116123439,
+      "train_sps": 1613.306291571682,
+      "cost_usd": 0.12751552577135628,
+      "decision": "keep_over_sparse"
+    },
+    {
+      "run_id": "r3_bc_teacher",
+      "task": "three_pad_blitz",
+      "hypothesis": "H-E2.3 Pure Behavioral Cloning from teacher",
+      "val_sr": 0.025,
+      "val_steps": 159.825,
+      "val_reward": 9.078496205420626,
+      "locked_test_sr": 0.01,
+      "locked_test_steps": 159.62,
+      "locked_test_reward": 7.678699960781165,
+      "locked_test_progress": 0.85492277824013,
+      "train_sps": 866.1775222331113,
+      "cost_usd": 0.02727763581198229,
+      "decision": "keep_bc_bootstrap"
+    },
+    {
+      "run_id": "r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "hypothesis": "H-E2.4 Action-space ablation: 6-D joint-delta BC+PPO",
+      "val_sr": 0.0,
+      "val_steps": 160.0,
+      "val_reward": -2.261859034901342,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 160.0,
+      "locked_test_reward": -2.2104190615500543,
+      "locked_test_progress": 0.49516020163488084,
+      "train_sps": 2579.976444867232,
+      "cost_usd": 0.4362330495830781,
+      "decision": "ablation_joint_space"
+    },
+    {
+      "run_id": "r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "hypothesis": "H-E2.5 BC warm-start + KL-annealed PPO + DR speed hillclimb",
+      "val_sr": 0.0,
+      "val_steps": 160.0,
+      "val_reward": -0.3373143511592708,
+      "locked_test_sr": 0.0,
+      "locked_test_steps": 160.0,
+      "locked_test_reward": -1.0143442685201038,
+      "locked_test_progress": 0.5585738142209965,
+      "train_sps": 1456.0714501942757,
+      "cost_usd": 0.2186559365779661,
+      "decision": "KEEP_CHAMPION"
+    },
+    {
+      "run_id": "r6a_hist_dagger",
+      "task": "tower_stack_hard",
+      "hypothesis": "H-E2.6a 4-frame Markovian history + 2-round DAgger",
+      "val_sr": 0.9,
+      "val_steps": 33.35,
+      "val_reward": 16.37202430161866,
+      "locked_test_sr": 0.96,
+      "locked_test_steps": 33.46,
+      "locked_test_reward": 17.12166313596023,
+      "locked_test_progress": 0.9845527990033079,
+      "train_sps": 0.0,
+      "cost_usd": 0.3591486111111111,
+      "decision": "KEEP_CHAMPION"
+    },
+    {
+      "run_id": "r6a_hist_dagger",
+      "task": "three_pad_blitz",
+      "hypothesis": "H-E2.6a 4-frame Markovian history + 2-round DAgger",
+      "val_sr": 0.85,
+      "val_steps": 112.425,
+      "val_reward": 19.662020198609795,
+      "locked_test_sr": 0.75,
+      "locked_test_steps": 122.49,
+      "locked_test_reward": 17.740328446463973,
+      "locked_test_progress": 0.922695167462058,
+      "train_sps": 0.0,
+      "cost_usd": 1.2676630555555557,
+      "decision": "KEEP_CHAMPION"
+    }
+  ],
+  "curves": [
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 739.2802219109219
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 30720,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1514.248883619273
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 61440,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1561.5345910557787
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 92160,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1582.0199855908654
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 122880,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1595.2731355115532
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 153600,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1605.41164163302
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 184320,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1612.235480254775
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 215040,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1616.834008231382
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 245760,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1620.344505538903
+    },
+    {
+      "run_id": "tower_stack_hard:r1_ppo_sparse",
+      "task": "tower_stack_hard",
+      "step": 258048,
+      "train_sr": 0.0,
+      "train_reward": -0.7999995350837708,
+      "sps": 1621.8897877323054
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 1600.0789463950723
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 30720,
+      "train_sr": 0.0,
+      "train_reward": -1.1318716826289892,
+      "sps": 1627.9730568403236
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 61440,
+      "train_sr": 0.0,
+      "train_reward": -1.0180806348472833,
+      "sps": 1624.1622546373017
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 92160,
+      "train_sr": 0.0,
+      "train_reward": -0.9239547614753246,
+      "sps": 1627.059401984632
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 122880,
+      "train_sr": 0.0,
+      "train_reward": -0.6984784793574363,
+      "sps": 1622.6714705548166
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 153600,
+      "train_sr": 0.0,
+      "train_reward": -0.36265082903206347,
+      "sps": 1616.9556581528366
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 184320,
+      "train_sr": 0.0,
+      "train_reward": -0.329497418673709,
+      "sps": 1609.4442645030822
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 215040,
+      "train_sr": 0.0,
+      "train_reward": -0.10846379093825817,
+      "sps": 1604.3801798540983
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 245760,
+      "train_sr": 0.01,
+      "train_reward": 0.43611558977514503,
+      "sps": 1597.0772045939375
+    },
+    {
+      "run_id": "tower_stack_hard:r2_ppo_shaped",
+      "task": "tower_stack_hard",
+      "step": 258048,
+      "train_sr": 0.0,
+      "train_reward": 0.3322555889189243,
+      "sps": 1594.9067524974669
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 3018.481341783232
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 30720,
+      "train_sr": 0.0,
+      "train_reward": -1.237243337724358,
+      "sps": 2866.9292994901507
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 61440,
+      "train_sr": 0.0,
+      "train_reward": -1.0971901090070606,
+      "sps": 2766.90519576471
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 92160,
+      "train_sr": 0.0,
+      "train_reward": -1.114410057067871,
+      "sps": 2723.197158106768
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 122880,
+      "train_sr": 0.0,
+      "train_reward": -1.1550876152887941,
+      "sps": 2704.7935434017795
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 153600,
+      "train_sr": 0.0,
+      "train_reward": -1.0070510970801114,
+      "sps": 2698.3168384679702
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 184320,
+      "train_sr": 0.0,
+      "train_reward": -0.9899738515168428,
+      "sps": 2694.391301271643
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 215040,
+      "train_sr": 0.01,
+      "train_reward": -0.8824481482058764,
+      "sps": 2691.2534480514737
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 245760,
+      "train_sr": 0.0,
+      "train_reward": -0.910260661188513,
+      "sps": 2682.025399282166
+    },
+    {
+      "run_id": "tower_stack_hard:r4_bc_ppo_joint",
+      "task": "tower_stack_hard",
+      "step": 258048,
+      "train_sr": 0.0,
+      "train_reward": -0.6607832930237055,
+      "sps": 2678.481795138105
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 2048,
+      "train_sr": 1.0,
+      "train_reward": 17.212495422363283,
+      "sps": 1369.6384521368366
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 49152,
+      "train_sr": 0.08,
+      "train_reward": 3.7862476413324475,
+      "sps": 1385.2114032860206
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 98304,
+      "train_sr": 0.23,
+      "train_reward": 6.020326733216644,
+      "sps": 1379.1050966144273
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 147456,
+      "train_sr": 0.15,
+      "train_reward": 4.662234775722027,
+      "sps": 1391.4936201316855
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 196608,
+      "train_sr": 0.09,
+      "train_reward": 3.4032390538603066,
+      "sps": 1406.3526898153
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 245760,
+      "train_sr": 0.09,
+      "train_reward": 3.1190487528592348,
+      "sps": 1422.4619100339737
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 294912,
+      "train_sr": 0.09,
+      "train_reward": 3.1290664402768016,
+      "sps": 1430.1373856484247
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 344064,
+      "train_sr": 0.09,
+      "train_reward": 3.0361947545409205,
+      "sps": 1435.0036720410367
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 393216,
+      "train_sr": 0.13,
+      "train_reward": 4.189668371230364,
+      "sps": 1437.516397217486
+    },
+    {
+      "run_id": "tower_stack_hard:r5_bc_ppo_champion",
+      "task": "tower_stack_hard",
+      "step": 399360,
+      "train_sr": 0.16,
+      "train_reward": 4.313000033851713,
+      "sps": 1438.0461293857725
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 1557.1535123705942
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 30720,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1634.7396779273831
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 61440,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1642.5991214713986
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 92160,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1642.1524764933577
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 122880,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1641.5944231079795
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 153600,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1645.7049517166315
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 184320,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1648.9181638288214
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 215040,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1647.9088102615228
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 245760,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1648.1096415976897
+    },
+    {
+      "run_id": "three_pad_blitz:r1_ppo_sparse",
+      "task": "three_pad_blitz",
+      "step": 258048,
+      "train_sr": 0.0,
+      "train_reward": -1.5999988317489624,
+      "sps": 1649.5151540245092
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 1605.6780577073107
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 30720,
+      "train_sr": 0.0,
+      "train_reward": -2.3533089649677277,
+      "sps": 1627.2862218820978
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 61440,
+      "train_sr": 0.0,
+      "train_reward": -2.1445814114809036,
+      "sps": 1622.0165396669647
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 92160,
+      "train_sr": 0.0,
+      "train_reward": -2.03120286911726,
+      "sps": 1618.3504430254582
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 122880,
+      "train_sr": 0.0,
+      "train_reward": -1.8377912345528602,
+      "sps": 1617.7360973293673
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 153600,
+      "train_sr": 0.0,
+      "train_reward": -1.9384700959920884,
+      "sps": 1615.1612453619246
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 184320,
+      "train_sr": 0.0,
+      "train_reward": -1.8286608242988587,
+      "sps": 1614.5700943922645
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 215040,
+      "train_sr": 0.0,
+      "train_reward": -1.4992751428484916,
+      "sps": 1614.8678204644038
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 245760,
+      "train_sr": 0.0,
+      "train_reward": -1.3719020372629165,
+      "sps": 1613.6995214708274
+    },
+    {
+      "run_id": "three_pad_blitz:r2_ppo_shaped",
+      "task": "three_pad_blitz",
+      "step": 258048,
+      "train_sr": 0.0,
+      "train_reward": -1.2352064423263074,
+      "sps": 1613.3076544780286
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 3161.6980291370382
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 30720,
+      "train_sr": 0.0,
+      "train_reward": -2.2337635543942453,
+      "sps": 2808.0692853756127
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 61440,
+      "train_sr": 0.0,
+      "train_reward": -2.100318115055561,
+      "sps": 2686.8511215539997
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 92160,
+      "train_sr": 0.0,
+      "train_reward": -2.2398335854802283,
+      "sps": 2647.334608943295
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 122880,
+      "train_sr": 0.0,
+      "train_reward": -2.1981489902734754,
+      "sps": 2626.6376522808905
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 153600,
+      "train_sr": 0.0,
+      "train_reward": -2.3249811011552812,
+      "sps": 2603.020083594307
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 184320,
+      "train_sr": 0.0,
+      "train_reward": -2.2730023032426834,
+      "sps": 2591.120413232165
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 215040,
+      "train_sr": 0.0,
+      "train_reward": -2.244894014596939,
+      "sps": 2584.415632646147
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 245760,
+      "train_sr": 0.0,
+      "train_reward": -2.2370228937268255,
+      "sps": 2580.5060607358528
+    },
+    {
+      "run_id": "three_pad_blitz:r4_bc_ppo_joint",
+      "task": "three_pad_blitz",
+      "step": 258048,
+      "train_sr": 0.0,
+      "train_reward": -2.2286584427952767,
+      "sps": 2579.9805606551076
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 2048,
+      "train_sr": 0.0,
+      "train_reward": 0.0,
+      "sps": 1453.8088773211155
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 49152,
+      "train_sr": 0.0,
+      "train_reward": 0.6561004739999771,
+      "sps": 1475.616693910125
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 98304,
+      "train_sr": 0.01,
+      "train_reward": 0.6779701608419418,
+      "sps": 1455.1058607806297
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 147456,
+      "train_sr": 0.0,
+      "train_reward": 0.23837785601615905,
+      "sps": 1453.412452642854
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 196608,
+      "train_sr": 0.01,
+      "train_reward": 0.756577444076538,
+      "sps": 1440.1228176152088
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 245760,
+      "train_sr": 0.0,
+      "train_reward": 1.054857271015644,
+      "sps": 1440.4328086043338
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 294912,
+      "train_sr": 0.0,
+      "train_reward": 0.9327196645736694,
+      "sps": 1444.6703849907562
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 344064,
+      "train_sr": 0.01,
+      "train_reward": 0.8183366011083126,
+      "sps": 1449.9587472580793
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 393216,
+      "train_sr": 0.0,
+      "train_reward": 0.021495430171489714,
+      "sps": 1455.0312463264834
+    },
+    {
+      "run_id": "three_pad_blitz:r5_bc_ppo_champion",
+      "task": "three_pad_blitz",
+      "step": 399360,
+      "train_sr": 0.0,
+      "train_reward": -0.02102116584777832,
+      "sps": 1456.0719626688
+    }
+  ]
+}

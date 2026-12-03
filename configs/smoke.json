@@ -1,0 +1,15 @@
+{
+  "name": "smoke",
+  "num_envs": 8,
+  "rollout_steps": 16,
+  "total_steps": 512,
+  "bc_steps": 64,
+  "val_seeds": [
+    100001,
+    100002,
+    100003,
+    100004
+  ],
+  "device": "cpu",
+  "save_checkpoint": true
+}

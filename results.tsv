@@ -1,0 +1,19 @@
+run_id	task	hypothesis	val_sr	val_steps	val_reward	test_sr	test_steps	test_reward	sps	cost_usd	decision
+r0_random	tower_stack_hard	Anti-cheese sanity check	0.0000	80.0	-1.30	0.0000	80.0	-1.27	0	0.0000	baseline_random
+r0_teacher	tower_stack_hard	Deterministic scripted teacher baseline	0.8500	37.6	15.42	0.9800	32.5	17.39	0	0.0000	baseline_teacher
+r1_ppo_sparse	tower_stack_hard	H-E2.1 Scratch PPO + sparse reward	0.0000	80.0	-1.22	0.0000	80.0	-1.20	1622	0.1268	revert_sparse_collapse
+r2_ppo_shaped	tower_stack_hard	H-E2.2 Scratch PPO + potential/milestone shaping	0.0000	80.0	0.17	0.0100	79.8	0.45	1595	0.1290	keep_over_sparse
+r3_bc_teacher	tower_stack_hard	H-E2.3 Pure Behavioral Cloning from teacher	0.0000	80.0	4.38	0.0200	79.0	4.77	796	0.0099	keep_bc_bootstrap
+r4_bc_ppo_joint	tower_stack_hard	H-E2.4 Action-space ablation: 6-D joint-delta BC+PPO	0.0000	80.0	-1.02	0.0000	80.0	-0.98	2678	0.2573	ablation_joint_space
+r5_bc_ppo_champion	tower_stack_hard	H-E2.5 BC warm-start + KL-annealed PPO + DR speed hillclimb	0.3500	63.0	7.82	0.3100	64.5	6.94	1438	0.2214	KEEP_CHAMPION
+r0_random	three_pad_blitz	Anti-cheese sanity check	0.0000	160.0	-2.21	0.0000	160.0	-2.05	0	0.0000	baseline_random
+r0_teacher	three_pad_blitz	Deterministic scripted teacher baseline	0.7500	118.9	17.53	0.7300	120.2	17.50	0	0.0000	baseline_teacher
+r1_ppo_sparse	three_pad_blitz	H-E2.1 Scratch PPO + sparse reward	0.0000	160.0	-2.47	0.0000	160.0	-2.43	1650	0.1247	revert_sparse_collapse
+r2_ppo_shaped	three_pad_blitz	H-E2.2 Scratch PPO + potential/milestone shaping	0.0000	160.0	-2.15	0.0000	160.0	-2.11	1613	0.1275	keep_over_sparse
+r3_bc_teacher	three_pad_blitz	H-E2.3 Pure Behavioral Cloning from teacher	0.0250	159.8	9.08	0.0100	159.6	7.68	866	0.0273	keep_bc_bootstrap
+r4_bc_ppo_joint	three_pad_blitz	H-E2.4 Action-space ablation: 6-D joint-delta BC+PPO	0.0000	160.0	-2.26	0.0000	160.0	-2.21	2580	0.4362	ablation_joint_space
+r5_bc_ppo_champion	three_pad_blitz	H-E2.5 BC warm-start + KL-annealed PPO + DR speed hillclimb	0.0000	160.0	-0.34	0.0000	160.0	-1.01	1456	0.2187	KEEP_CHAMPION
+r6a_hist_dagger	tower_stack_hard	H-E2.6a 4-frame Markovian history + DAgger	0.9000	33.4	16.37	0.9600	33.5	17.12	0	0.3591	KEEP_CHAMPION
+r6b_ppo_finetune	tower_stack_hard	H-E2.6b Gaussian PPO fine-tuning (Val ratchet rejected)	0.2750	67.0	6.89	0.9600	33.5	17.12	333	0.6218	REVERT_TO_R6A
+r6a_hist_dagger	three_pad_blitz	H-E2.6a 4-frame Markovian history + DAgger	0.8500	112.4	19.66	0.7500	122.5	17.74	0	1.2677	KEEP_CHAMPION
+r6b_ppo_finetune	three_pad_blitz	H-E2.6b Gaussian PPO fine-tuning (Val ratchet rejected)	0.0250	158.7	1.97	0.7500	122.5	17.74	333	0.3611	REVERT_TO_R6A

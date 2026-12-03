@@ -1,0 +1,30 @@
+{
+  "plate": "assets/table_topdown.png",
+  "width": 640,
+  "height": 480,
+  "workspace_bounds": {
+    "x_min": 0.085,
+    "x_max": 0.365,
+    "y_min": -0.22,
+    "y_max": 0.22
+  },
+  "pads": {
+    "red_cube": [
+      0.235,
+      -0.095,
+      0.015
+    ],
+    "blue_cube": [
+      0.235,
+      0.0,
+      0.015
+    ],
+    "yellow_cube": [
+      0.235,
+      0.095,
+      0.015
+    ]
+  },
+  "cube_size_m": 0.03,
+  "hard_tol_xy_m": 0.024
+}
